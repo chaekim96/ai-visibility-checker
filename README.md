@@ -1,4 +1,11 @@
-# AI Visibility Checker
+<a href="https://chaekim-ai-visibility.vercel.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/readme/header-dark.png">
+  <img src="brand/readme/header-light.png" alt="AI Visibility Checker: Knowing whether AI assistants can find, read and cite your site.">
+</picture>
+</a>
+
+**[Try it live →](https://chaekim-ai-visibility.vercel.app)**
 
 **Can AI find, read and cite your page?** Paste a URL and get a report on the signals that decide whether search engines and AI assistants (ChatGPT, Claude, Perplexity, Google's AI Overviews) can use it.
 
@@ -53,3 +60,7 @@ lib/robots.js                   robots.txt parsing and RFC 9309 matching, the cr
 lib/html.js                     reads title, meta, canonical, JSON-LD, headings and text from raw HTML
 lib/audit.js                    the checks, scoring and "fix first"
 ```
+
+---
+
+<p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>a Chae Kim build</sub></a></p>
