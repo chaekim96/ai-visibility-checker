@@ -9,9 +9,13 @@
 
 **Can AI find, read and cite your page?** Paste a URL and get a report on the signals that decide whether search engines and AI assistants (ChatGPT, Claude, Perplexity, Google's AI Overviews) can use it.
 
-Live: https://chaekim-ai-visibility.vercel.app · Built by [Chae Kim](https://chaekim.vercel.app), with Chris Jackson, my co-founder at Lucent
+Built by [Chae Kim](https://chaekim.vercel.app), with Chris Jackson, my co-founder at Lucent.
 
-![The report for chaekim.vercel.app](og.png)
+## Screenshots
+
+![The report for chaekim.vercel.app: a score of 95, 15 of 17 checks passing, and a "Fix first" list naming the canonical URL and llms.txt.](docs/screenshots/report.jpg)
+
+![The "Who robots.txt lets in" table for chaekim.vercel.app: eleven crawlers, from Googlebot to CCBot, each with what it's used for and whether robots.txt allows it.](docs/screenshots/crawlers.jpg)
 
 ## What it checks
 
@@ -23,11 +27,13 @@ Live: https://chaekim-ai-visibility.vercel.app · Built by [Chae Kim](https://ch
 | | Sitemap | Found in robots.txt or at `/sitemap.xml`, and whether it lists the page. |
 | | llms.txt | An emerging, optional Markdown guide to a site for AI tools. |
 | Can AI read it? | Readable without JavaScript | Words in the raw HTML. Several AI crawlers don't run JavaScript. |
-| | Title, one main heading, language | The basics a crawler uses to name the page. |
+| | Title, one main heading | The basics a crawler uses to name the page. |
 | | Heading order, image alt text, mobile viewport, mixed content | Structure and assets a crawler can follow and trust. |
 | Can AI understand and cite it? | Structured data | JSON-LD that parses, and the `@type`s it declares. |
 | | Canonical URL | Whether the page names itself as the URL to credit. |
 | | Description, link preview | Meta description; Open Graph title, description and an image that loads. |
+
+The page's language (the `lang` attribute on `<html>`) and any blocks on model-training crawlers are reported but not scored: they carry no weight in the code.
 
 The score is the share of weighted checks earned (pass = full, improve = half, fix = none). It's a checklist, not a prediction: nothing can guarantee a ranking or a citation.
 
@@ -60,6 +66,15 @@ lib/robots.js                   robots.txt parsing and RFC 9309 matching, the cr
 lib/html.js                     reads title, meta, canonical, JSON-LD, headings and text from raw HTML
 lib/audit.js                    the checks, scoring and "fix first"
 ```
+
+## Status
+
+Live and working. What it doesn't do yet:
+
+- It checks one page at a time, not a whole site.
+- It reads raw HTML only, so it can't tell you what a crawler that does run JavaScript would see.
+- The 11 tests cover robots.txt matching, address blocking, HTML reading and scoring. The full check against a live site is tested by hand, not automatically.
+- The score is a checklist, not a prediction. It can't tell you whether an assistant will actually cite the page.
 
 ---
 
